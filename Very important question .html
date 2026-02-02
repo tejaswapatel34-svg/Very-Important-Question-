@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff4e8a,#ff99ac);
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+/* TEXT */
+h1{
+    margin-top:50px;
+    font-size:2.6rem; /* +20% */
+}
+
+#noMessage{
+    font-size:1.5rem;
+    margin-top:20px;
+    min-height:40px;
+}
+
+/* BUTTONS */
+.buttons{
+    position:relative;
+    margin-top:40px;
+    height:200px;
+}
+
+button{
+    padding:16px 32px;
+    font-size:1.5rem;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+#yesBtn{
+    background:#2ecc71;
+    color:white;
+    margin-right:20px;
+}
+
+#noBtn{
+    background:#e74c3c;
+    color:white;
+    position:absolute;
+}
+
+/* POPUP */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    align-items:center;
+    justify-content:center;
+    z-index:10;
+}
+
+.modal-content{
+    background:white;
+    color:#333;
+    padding:40px;
+    border-radius:20px;
+    max-width:90%;
+    position:relative;
+    animation:pop 0.4s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0.7);}
+    to{transform:scale(1);}
+}
+
+.congrats{
+    font-size:2.8rem;
+    font-weight:bold;
+    margin-bottom:20px;
+    background:linear-gradient(90deg,#ff0080,#ffcc00,#ff0080);
+    background-size:200%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:glitter 2s infinite linear;
+}
+
+@keyframes glitter{
+    0%{background-position:0%;}
+    100%{background-position:200%;}
+}
+
+.popup-text{
+    font-size:1.5rem;
+}
+
+/* BALLOONS */
+.balloon{
+    position:absolute;
+    bottom:-60px;
+    width:30px;
+    height:40px;
+    border-radius:50%;
+    animation:balloon 8s linear infinite;
+}
+
+@keyframes balloon{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
+}
+
+/* HEART RAIN */
+.heart{
+    position:absolute;
+    top:-20px;
+    font-size:22px;
+    animation:rain 6s linear infinite;
+}
+
+@keyframes rain{
+    to{transform:translateY(110vh);}
+}
+
+/* FIREWORKS */
+.firework{
+    position:absolute;
+    font-size:30px;
+    animation:boom 1s ease-out forwards;
+}
+
+@keyframes boom{
+    from{transform:scale(0);opacity:1;}
+    to{transform:scale(3);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Miss Bhavya Arun, would you like to be my valentine? 💘</h1>
+
+<div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<div id="noMessage"></div>
+
+<!-- POPUP -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <div class="congrats">❤️ Congratulations ❤️</div>
+        <div class="popup-text" id="popupText"></div>
+    </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const noMsg = document.getElementById("noMessage");
+const modal = document.getElementById("modal");
+const popupText = document.getElementById("popupText");
+
+let noCount = 0;
+let yesScale = 1;
+
+noBtn.style.left = "55%";
+noBtn.style.top = "0px";
+
+noBtn.onclick = () => {
+    noCount++;
+    navigator.vibrate?.(200);
+    yesScale *= 2;
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    if(noCount === 1){
+        noMsg.innerText = "C'mon!!";
+    }else if(noCount === 2){
+        noMsg.innerText = "You know how this is gonna go";
+    }else{
+        noMsg.innerText = "Okay I'm taking away this option";
+        noBtn.style.display = "none";
+        return;
+    }
+
+    const x = Math.random()*60 + 10;
+    const y = Math.random()*100;
+    noBtn.style.left = x + "%";
+    noBtn.style.top = y + "px";
+};
+
+yesBtn.onclick = () => {
+    modal.style.display = "flex";
+    popupText.innerText =
+      noCount === 0
+      ? "Wow, didn't think that you'll say yes 😂\n\nBut congratulations on renewing this yearly valentine's agreement.\nSo grateful to have you jaan ❤️!!"
+      : "Congratulations on renewing this yearly valentine's agreement.\nSo grateful to have you jaan ❤️!!";
+
+    fireworks();
+    kisses();
+    startBalloons();
+startHearts();
+};
+
+/* EFFECTS */
+function fireworks(){
+    for(let i=0;i<12;i++){
+        const f=document.createElement("div");
+        f.className="firework";
+        f.innerText="🎆";
+        f.style.left=Math.random()*100+"%";
+        f.style.top=Math.random()*100+"%";
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+
+function kisses(){
+    for(let i=0;i<10;i++){
+        const k=document.createElement("div");
+        k.className="firework";
+        k.innerText="💋";
+        k.style.left=Math.random()*100+"%";
+        k.style.top=Math.random()*100+"%";
+        document.body.appendChild(k);
+        setTimeout(()=>k.remove(),1000);
+    }
+}
+
+/* BALLOONS */
+let balloonsInterval = null;
+let heartsInterval = null;
+
+function startBalloons(){
+    if(balloonsInterval) return;
+    balloonsInterval = setInterval(()=>{
+        const b=document.createElement("div");
+        b.className="balloon";
+        b.style.left=Math.random()*100+"%";
+        b.style.background=`hsl(${Math.random()*360},80%,60%)`;
+        document.body.appendChild(b);
+        setTimeout(()=>b.remove(),8000);
+    },600);
+}
+
+function startHearts(){
+    if(heartsInterval) return;
+    heartsInterval = setInterval(()=>{
+        const h=document.createElement("div");
+        h.className="heart";
+        h.innerText="❤️";
+        h.style.left=Math.random()*100+"%";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    },400);
+}
+</script>
+
+</body>
+</html>
